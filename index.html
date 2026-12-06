@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gastos do Neo</title>
+<meta name="theme-color" content="#0b3d7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gastos do Neo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="splash" id="splash"><img src="logo.png" alt="Gastos do Neo"></div>
+<header class="top">
+  <img class="mini" src="icons/icon-192.png" alt="">
+  <h1>Gastos do Neo</h1>
+  <div class="mes">
+    <button id="prev" aria-label="Mês anterior">‹</button>
+    <strong id="mesNome"></strong>
+    <button id="next" aria-label="Próximo mês">›</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p>Você gastou em <span id="heroMes"></span></p>
+    <div class="total" id="total">R$ 0,00</div>
+    <p id="comp" class="comp"></p>
+    <div class="saldo"><div><small>Saldo disponível</small><b id="saldo">R$ 0,00</b></div><div><small>Entrou no mês</small><b id="entMes">R$ 0,00</b></div></div>
+    <div class="faixa" id="faixa"></div>
+  </section>
+
+  <section class="cats" id="catCards"></section>
+
+  <section class="card form">
+    <h2>Adicionar saldo</h2>
+    <form id="fs" autocomplete="off">
+      <input id="sdesc" placeholder="Origem (ex.: Salário)" required>
+      <input id="sval" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Valor R$" required>
+      <input id="sdata" type="date" required>
+      <button class="btn verde" type="submit">Adicionar saldo</button>
+    </form>
+    <ul class="lista" id="ents"></ul>
+  </section>
+
+  <section class="card form">
+    <h2>Novo gasto</h2>
+    <form id="f" autocomplete="off">
+      <input id="desc" placeholder="Descrição (ex.: Conta de luz)" required>
+      <input id="val" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Valor R$" required>
+      <select id="cat"></select>
+      <input id="data" type="date" required>
+      <button class="btn" type="submit">Salvar gasto</button>
+    </form>
+    <details>
+      <summary>Criar outra categoria</summary>
+      <div class="nova">
+        <input id="nc" placeholder="Nome (ex.: Academia)" maxlength="20">
+        <input id="ne" placeholder="Emoji" maxlength="2" value="💸">
+        <input id="ncor" type="color" value="#7c4dff">
+        <button class="btn ghost" id="addCat" type="button">Adicionar</button>
+      </div>
+    </details>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Para onde foi o dinheiro</h2>
+      <div class="donutwrap">
+        <canvas id="donut" width="300" height="300"></canvas>
+        <div class="centro"><small>Total</small><b id="dTotal"></b></div>
+      </div>
+      <ul class="legenda" id="legenda"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Últimos 6 meses</h2>
+      <canvas id="barras" width="520" height="260"></canvas>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Calendário</h2>
+      <div class="calhead"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="cal" id="cal"></div>
+      <p class="dica">Toque em um dia para ver os gastos dele e lançar nessa data.</p>
+    </section>
+
+    <section class="card">
+      <div class="lh"><h2 id="listaTit">Lançamentos</h2><button class="link" id="limpaDia" hidden>Ver mês todo</button></div>
+      <ul class="lista" id="lista"></ul>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
